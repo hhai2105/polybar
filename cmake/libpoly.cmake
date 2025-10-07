@@ -22,6 +22,7 @@ checklib(WITH_XCURSOR "pkg-config" "xcb-cursor")
 
 option(ENABLE_ALSA "Enable alsa support" ON)
 option(ENABLE_CURL "Enable curl support" ON)
+option(ENABLE_DWM "Enable dwm support" ON)
 option(ENABLE_I3 "Enable i3 support" ON)
 option(ENABLE_MPD "Enable mpd support" ON)
 option(WITH_LIBNL "Use netlink interface for wireless" ON)
@@ -47,7 +48,6 @@ endif()
 
 find_package(Threads REQUIRED)
 find_package(CairoFC REQUIRED)
-find_package(Freetype REQUIRED)
 
 find_package(LibUV 1.3.0 REQUIRED)
 

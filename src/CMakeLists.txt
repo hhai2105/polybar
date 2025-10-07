@@ -19,6 +19,9 @@ set(I3_SOURCES
   ${src_dir}/modules/i3.cpp
   ${src_dir}/utils/i3.cpp
   )
+set(DWM_SOURCES
+  ${src_dir}/modules/dwm.cpp
+  )
 
 set(MPD_SOURCES
   ${src_dir}/adapters/mpd.cpp
@@ -142,6 +145,7 @@ set(POLY_SOURCES
 
   $<$<BOOL:${ENABLE_ALSA}>:${ALSA_SOURCES}>
   $<$<BOOL:${ENABLE_CURL}>:${GITHUB_SOURCES}>
+  $<$<BOOL:${ENABLE_DWM}>:${DWM_SOURCES}>
   $<$<BOOL:${ENABLE_I3}>:${I3_SOURCES}>
   $<$<BOOL:${ENABLE_MPD}>:${MPD_SOURCES}>
   $<$<BOOL:${ENABLE_NETWORK}>:${NETWORK_SOURCES}>
@@ -175,6 +179,11 @@ endif()
 if (TARGET CURL::libcurl)
   target_link_libraries(poly PUBLIC CURL::libcurl)
 endif()
+
+if (TARGET dwmipcpp)
+  target_link_libraries(poly PUBLIC dwmipcpp)
+endif()
+
 
 if (TARGET LibMPDClient::LibMPDClient)
   target_link_libraries(poly PUBLIC LibMPDClient::LibMPDClient)

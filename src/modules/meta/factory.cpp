@@ -68,6 +68,11 @@ namespace modules {
 #else
       map_entry_unsupported<I3_TYPE>(),
 #endif
+#if ENABLE_DWM
+      map_entry<dwm_module>(),
+#else
+      map_entry_unsupported<DWM_TYPE>(),
+#endif
 #if ENABLE_MPD
       map_entry<mpd_module>(),
 #else

@@ -25,6 +25,9 @@
 #if ENABLE_I3
 #include "modules/i3.hpp"
 #endif
+#if ENABLE_DWM
+#include "modules/dwm.hpp"
+#endif
 #if ENABLE_MPD
 #include "modules/mpd.hpp"
 #endif
